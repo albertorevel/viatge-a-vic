@@ -2,43 +2,95 @@
 <html lang="ca">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Escapada a Vic · 15–16 d’agost · Guia premium</title>
   <style>
-    :root{--ink:#1f2a37;--ink-soft:#5b6b7a;--brand:#2752ff;--brand-2:#00b894;--sand:#f6f5f1;--card:#ffffff;--border:#e6e6e6}
-    html,body{margin:0;padding:0;background:var(--sand);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial,sans-serif}
-    .page{max-width:980px;margin:0 auto;padding:24px 20px 56px}
-    .hero{position:relative;border-radius:24px;background:radial-gradient(1200px 400px at 80% -10%,#8fb2ff33,transparent),linear-gradient(160deg,#ebf3ff 0%,#f7fafc 100%);padding:48px 28px;border:1px solid var(--border);box-shadow:0 2px 20px rgba(17,24,39,.06)}
+    :root{
+      --ink:#1f2a37; --ink-soft:#5b6b7a;
+      --brand:#2752ff; --brand-2:#0ea5a2;
+      --sand:#f6f5f1; --card:#ffffff; --border:#e6e6e6
+    }
+    html,body{margin:0;padding:0;background:var(--sand);color:var(--ink);
+      font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial,sans-serif;
+      -webkit-text-size-adjust:100%;}
+    body{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+    .page{max-width:980px;margin:0 auto;padding:16px 14px 56px}
+    @media(min-width:640px){.page{padding:24px 20px 64px}}
+
+    /* Top action bar (outside hero, long & flat) */
+    .actionbar{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#ffffffee,#ffffffcc);
+      backdrop-filter:saturate(1.1) blur(6px);border-bottom:1px solid #ececec;padding:10px 12px}
+    .actionbar .wrap{max-width:980px;margin:0 auto;display:grid;gap:8px;grid-template-columns:1fr}
+    @media(min-width:640px){.actionbar .wrap{grid-template-columns:1fr 1fr}}
+    .a-btn{width:100%; display:inline-flex;justify-content:center;align-items:center; gap:.6ch;
+      border:1px solid #dbe1ff;background:#eef2ff;color:#1d35b8;font-weight:800;
+      padding:.75rem 1rem;border-radius:999px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+    .a-btn.alt{border-color:#cfeeea;background:#e9fbf8;color:#075e59}
+    .a-btn:active{transform:translateY(1px)}
+    @media print{.actionbar{display:none}}
+
+    /* Hero */
+    .hero{position:relative;border-radius:24px;background:
+      radial-gradient(1200px 400px at 80% -10%, #8fb2ff33, transparent),
+      linear-gradient(160deg,#ebf3ff 0%, #f7fafc 100%);
+      padding:44px 18px;border:1px solid var(--border);box-shadow:0 2px 20px rgba(17,24,39,.06)}
+    @media(min-width:640px){.hero{padding:48px 28px}}
     .kicker{letter-spacing:.12em;text-transform:uppercase;color:var(--brand);font-weight:700;font-size:.85rem;margin:0 0 10px}
-    h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 8px}
+    h1{font-size:clamp(26px,5.5vw,42px);line-height:1.1;margin:0 0 8px}
     .subtitle{color:var(--ink-soft);font-weight:500}
     .badge{display:inline-flex;align-items:center;gap:.5ch;border-radius:999px;background:#eaf1ff;border:1px solid #cfe0ff;color:#2745aa;font-size:.85rem;padding:.35rem .7rem;margin-top:14px}
-    .print-btn{position:absolute;top:16px;right:16px;background:var(--brand);color:#fff;padding:.5rem 1rem;border:none;border-radius:999px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
-    .print-btn:hover{background:#193bcc}
+
+    /* layout */
     .grid{display:grid;gap:16px}
     @media(min-width:900px){.grid-2{grid-template-columns:1.1fr .9fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 1px 10px rgba(17,24,39,.04)}
-    .card h3{margin:.2rem 0 0.6rem;font-size:1.2rem}
+
+    /* cards */
+    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 1px 10px rgba(17,24,39,.04)}
+    @media(min-width:640px){.card{padding:20px}}
+    .card h3{margin:.2rem 0 0.6rem;font-size:1.15rem}
     .muted{color:var(--ink-soft)}
+
+    /* list with icons */
     .item{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin:.1rem 0}
-    .ico{width:22px;height:22px;display:inline-grid;place-items:center;border-radius:6px;background:#f1f5ff;color:#2044cc;font-weight:700}
-    .chip{display:inline-flex;align-items:center;gap:.5ch;border:1px solid var(--border);border-radius:999px;padding:.4rem .8rem;background:#fff;transition:.2s}
-    .chip:hover{border-color:#cbd5e1;box-shadow:0 1px 6px rgba(0,0,0,.05)}
-    .chip a{color:var(--brand);text-decoration:none;font-weight:600}
+    .ico{width:24px;height:24px;display:inline-grid;place-items:center;border-radius:6px;background:#f1f5ff;color:#2044cc;font-weight:700}
+
+    /* link chips row (scroll on mobile) */
+    .btns{display:flex;flex-wrap:nowrap;gap:10px;margin-top:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+    .btns::-webkit-scrollbar{display:none}
+    .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:.5ch;border:1px solid var(--border);border-radius:999px;padding:.5rem .9rem;background:#fff;transition:.2s}
+    .chip:active{transform:translateY(1px)}
+    .chip a{color:var(--brand);text-decoration:none;font-weight:700}
+
+    /* section titles */
     .section-title{display:flex;align-items:center;gap:10px;margin:28px 4px 12px}
     .section-title .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),#7aa2ff)}
-    h2{margin:0;font-size:1.45rem}
+    h2{margin:0;font-size:1.35rem}
+
+    /* callouts */
     .callout{background:linear-gradient(180deg,#f8fffb,#ffffff);border:1px solid #def7ed}
-    @media print{.print-btn{display:none}}
-    .space{height:10px}.space-lg{height:20px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+
+    /* print */
+    @media print{.btns{display:none}}
+
+    /* helpers */
+    .space{height:10px}.space-lg{height:20px}
     .tag{display:inline-block;background:#f0f9ff;border:1px solid #dbeafe;color:#1e40af;padding:.25rem .6rem;border-radius:999px;font-size:.8rem;font-weight:600}
   </style>
 </head>
 <body>
+  <!-- Long & flat action buttons OUTSIDE the hero -->
+  <div class="actionbar no-print">
+    <div class="wrap">
+      <button class="a-btn" onclick="window.print()" aria-label="Imprimir o desar en PDF">🖨️ Imprimir / PDF</button>
+      <button class="a-btn alt" onclick="shareGuide()" aria-label="Compartir guia">🔗 Compartir aquesta guia</button>
+    </div>
+  </div>
+
   <main class="page">
     <header class="hero">
-      <button class="print-btn" onclick="window.print()">🖨️ Imprimir / PDF</button>
-      <p class="kicker">Guia express · Baby‑friendly</p>
+      <p class="kicker">Guia express · Baby-friendly</p>
       <h1>Escapada a Vic</h1>
       <p class="subtitle">15–16 d’agost · sortida des de Gavà · cotxe propi · mood <strong>cultura & urbà</strong> amb toc de <strong>natura</strong></p>
       <div class="btns no-print">
@@ -52,20 +104,93 @@
     </header>
 
     <section class="section-title"><span class="dot"></span><h2>Dia 1 · Dijous 15 d’agost</h2></section>
-    <div class="card"><h3>Sortida recomanada</h3><p class="muted">Entre 09:00–09:30 per aprofitar la migdiada i evitar calor.</p></div>
-    <div class="card"><h3>Parada en ruta: Centelles</h3><p>Passeig pel centre històric i opcional ermita.</p></div>
-    <div class="card"><h3>Arribada a Vic</h3><p class="muted">12:00–12:30 Check‑in o passeig pel centre.</p></div>
-    <div class="card"><h3>Tarda a Vic</h3><p>Carrer Verdaguer, Plaça Major, muralles, Temple Romà, Museu Episcopal, cafè o gelat.</p></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Sortida recomanada</h3>
+        <div class="item"><span class="ico">🚗</span><div>Entre <strong>09:00–09:30</strong> per aprofitar la migdiada i evitar la calor forta.</div></div>
+      </div>
+      <div class="card callout">
+        <h3>Mindset del viatge</h3>
+        <div class="item"><span class="ico">😌</span><div>Slow pace, però amb sensació d’“ho hem aprofitat”.</div></div>
+        <div class="item"><span class="ico">🍼</span><div>Tot compatible amb cotxet i canvis ràpids.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Parada en ruta: Centelles</h3>
+      <p>Passeig pel centre històric, <em>Plaça Major</em> i (opcional) pujadeta a l’<em>ermita de Sant Antoni</em>.</p>
+      <div class="btns"><span class="chip">📍 <a href="https://maps.app.goo.gl/yh8PvzLM2NDPnN5n7" target="_blank" rel="noopener">Obrir Centelles a Google Maps</a></span></div>
+    </div>
+
+    <div class="card"><h3>Arribada a Vic</h3><p class="muted">Hora estimada <strong>12:00–12:30</strong>. Check‑in o passeig suau pel centre.</p></div>
+
+    <div class="card">
+      <h3>Tarda a Vic (17:30–20:00)</h3>
+      <div class="item"><span class="ico">🏙️</span><div>Carrer Verdaguer → Plaça Major → muralles → Temple Romà</div></div>
+      <div class="item"><span class="ico">🏛️</span><div><a href="https://museuepiscopalvic.com/" target="_blank" rel="noopener">Museu Episcopal de Vic</a> (si preferiu cultura indoor).</div></div>
+      <div class="item"><span class="ico">🍨</span><div>Cafè o gelat amb ambient al casc antic.</div></div>
+    </div>
 
     <section class="section-title"><span class="dot"></span><h2>Dia 2 · Divendres 16 d’agost</h2></section>
-    <div class="card"><h3>Opció A · Natura urbana</h3><p>Passeig pel riu Mèder i Parc de la Devesa.</p></div>
-    <div class="card"><h3>Opció B · Cultura interior</h3><p>Museu Episcopal de Vic si no es va fer el dia anterior.</p></div>
-    <div class="card"><h3>Parada final</h3><p>Monestir de Sant Pere de Casserres, vistes al meandre del Ter.</p></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Opció A · Natura urbana</h3>
+        <div class="item"><span class="ico">🌿</span><div>Passeig suau pel riu Mèder i pausa al <strong>Parc de la Devesa</strong>.</div></div>
+        <div class="btns"><span class="chip">🌳 <a href="https://maps.app.goo.gl/qTFRnm3ZwQKShK4T9" target="_blank" rel="noopener">Parc de la Devesa · Maps</a></span></div>
+      </div>
+      <div class="card">
+        <h3>Opció B · Cultura interior</h3>
+        <div class="item"><span class="ico">🖼️</span><div>Si no es va fer el dia 1: <a href="https://maps.app.goo.gl/njZnUS2qPSHzNKoaA" target="_blank" rel="noopener">Museu Episcopal de Vic</a>.</div></div>
+      </div>
+    </div>
+
+    <div class="card"><h3>Dinar i sortida</h3><div class="item"><span class="ico">🍽️</span><div>Dinar a Vic o voltants segons el ritme del petit.</div></div></div>
+
+    <div class="card">
+      <h3>Parada final: Monestir de Sant Pere de Casserres</h3>
+      <p>Entorn natural icònic amb vistes al meandre del Ter. Perfecte per <em>closing shot</em> abans de tornar.</p>
+      <div class="btns"><span class="chip">⛪ <a href="https://maps.app.goo.gl/yHjvXckYGySQQ7RD9" target="_blank" rel="noopener">Obrir Casserres a Google Maps</a></span></div>
+    </div>
 
     <section class="section-title"><span class="dot"></span><h2>Cafès amb encant</h2></section>
-    <div class="card">Cafè de les Lletres, Tastet de Plaça, Cafè Sucre.</div>
+    <div class="grid grid-3">
+      <div class="card"><h3>Cafè de les Lletres</h3><p class="muted">Cafè‑llibreria amb molt d’encant.</p><span class="tag">ambient tranquil</span><div class="space"></div><span class="chip">☕ <a href="https://maps.app.goo.gl/FJwFGf2e8VrbLg3x8" target="_blank" rel="noopener">Obrir a Maps</a></span></div>
+      <div class="card"><h3>Tastet de Plaça</h3><p class="muted">Gelats i coques amb vistes a la Plaça Major.</p><span class="tag">ideal capvespre</span><div class="space"></div><span class="chip">🍨 <a href="https://maps.app.goo.gl/f1xvX6CvScQUFX9d9" target="_blank" rel="noopener">Obrir a Maps</a></span></div>
+      <div class="card"><h3>Cafè Sucre</h3><p class="muted">Tranquil i accessible.</p><span class="tag">cotxet‑friendly</span><div class="space"></div><span class="chip">☕ <a href="https://maps.app.goo.gl/vj4P7yNRskKMwCkL6" target="_blank" rel="noopener">Obrir a Maps</a></span></div>
+    </div>
+
     <section class="section-title"><span class="dot"></span><h2>Miradors i punts de foto</h2></section>
-    <div class="card">Mirador de Sant Sebastià, Plaça Major, Sant Pere de Casserres.</div>
+    <div class="grid grid-3">
+      <div class="card"><h3>Mirador de Sant Sebastià (Gurb)</h3><p class="muted">Vistes panoràmiques sobre Vic i entorn.</p><span class="chip">📸 <a href="https://maps.app.goo.gl/KgVRh7vUYrqjkHRJ8" target="_blank" rel="noopener">Obrir a Maps</a></span></div>
+      <div class="card"><h3>Plaça Major de Vic</h3><p class="muted">Millor al capvespre: llums + ambient = foto top.</p></div>
+      <div class="card"><h3>Sant Pere de Casserres</h3><p class="muted">Postal del meandre del Ter.</p><span class="chip">⛪ <a href="https://maps.app.goo.gl/yHjvXckYGySQQ7RD9" target="_blank" rel="noopener">Obrir a Maps</a></span></div>
+    </div>
+
+    <div class="space-lg"></div>
+    <div class="card callout">
+      <h3>Tips amb nadó</h3>
+      <div class="item"><span class="ico">🌀</span><div>Ventilador portàtil per al cotxet i aigua extra.</div></div>
+      <div class="item"><span class="ico">🧺</span><div>Manta lleugera per aturades en verd.</div></div>
+      <div class="item"><span class="ico">🧭</span><div>Ritme flexible: micro‑parades > trajectes llargs.</div></div>
+    </div>
+
+    <p class="muted" style="margin:24px 6px 0">Disseny i maquetació: guia minimal‑premium. Preparat per imprimir o exportar a PDF (Cmd/Ctrl+P → “Desa com a PDF”).</p>
   </main>
+
+  <script>
+    function shareGuide(){
+      const data={title:'Escapada a Vic · Guia',text:'Guia ràpida amb enllaços de Google Maps',url:location.href};
+      if(navigator.share){
+        navigator.share(data).catch(()=>{});
+      }else{
+        const url=location.href;
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(url).then(()=>alert('Enllaç copiat al porta-retalls ✨')).catch(()=>prompt('Copia el link:',url));
+        }else{
+          prompt('Copia el link:',url);
+        }
+      }
+    }
+  </script>
 </body>
 </html>
